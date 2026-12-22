@@ -1,0 +1,269 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Ogham · Solana</title>
+  <meta name="description" content="Ogham is a gold bindrune on Solana: a live market board, a memory ritual to play in the browser, and an open ledger." />
+  <meta name="theme-color" content="" />
+  <script>(function(){var d=document.documentElement;d.classList.add("js");if(!matchMedia("(prefers-reduced-motion: reduce)").matches)d.classList.add("intro")})()</script>
+  <link rel="icon" type="image/svg+xml" href="./favicon.svg" />
+  <link rel="preload" href="./fonts/silkscreen-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin />
+  <link rel="stylesheet" href="./tokens.css" />
+  <link rel="stylesheet" href="./styles.css" />
+  <link rel="stylesheet" href="./depth.css" />
+  <script type="module" src="./js/main.js"></script>
+</head>
+<body>
+  <div class="progress" id="progress" aria-hidden="true"><span></span></div>
+  <div class="bg-mesh" aria-hidden="true" data-depth-scroll="0.06"><i></i><i></i></div>
+  <div class="grain" aria-hidden="true"></div>
+  <div class="cursor-glow" id="cursorGlow" aria-hidden="true"></div>
+
+  <header class="top" id="top">
+    <div class="bar">
+      <a class="brand" href="#hero" aria-label="Ogham home">
+        <img class="brand-mark" src="./brand/ogham-logo-96.png" width="32" height="32" alt="" />
+        <span class="brand-word">OGHAM</span>
+      </a>
+      <span class="pill" id="statusPill" data-state="loading" role="status" aria-live="polite">
+        <i class="dot" aria-hidden="true"></i><span id="statusText">Syncing</span>
+      </span>
+      <nav class="social" id="social" aria-label="Social links"></nav>
+    </div>
+    <div class="ca" id="ca" data-state="absent" data-copy-root>
+      <span class="ca-label">Contract</span>
+      <button class="ca-value gborder" id="caValue" type="button" aria-disabled="true" disabled>
+        <span class="ca-text" id="caText">Not announced yet</span>
+      </button>
+      <span class="ca-feedback" id="caFeedback" role="status" aria-live="polite"></span>
+    </div>
+  </header>
+
+  <main>
+    <section class="hero" id="hero" aria-labelledby="heroTitle">
+      <div class="mesh" aria-hidden="true"><i></i><i></i><i></i></div>
+      <canvas class="hero-canvas" id="heroCanvas" aria-hidden="true"></canvas>
+      <div class="hero-layers" aria-hidden="true">
+        <span class="rune-ghost" data-depth="0.35"></span>
+        <span class="rune-ghost r2" data-depth="0.6"></span>
+      </div>
+      <div class="panel hero-panel">
+        <p class="eyebrow" data-intro>Solana · pixel realm</p>
+        <h1 class="title" id="heroTitle" data-split="chars">OGHAM</h1>
+        <img class="hero-logo" data-depth="0.9" src="./brand/ogham-logo.png" width="256" height="256" alt="The Ogham mark: a gold stem crossed by four bars and a diamond" />
+        <p class="lede" data-split="words">A bindrune struck in gold. A board that watches the loudest tokens on the chain. A small ritual for steady hands.</p>
+        <div class="cta" data-intro>
+          <a class="btn" href="#market" data-magnet>Read the board</a>
+          <a class="btn quiet" href="#echo" data-magnet>Play the echo</a>
+        </div>
+      </div>
+    </section>
+
+    <section class="ticker band" aria-label="Live ticker">
+      <div class="ticker-track" id="tickerTrack"></div>
+    </section>
+
+    <section class="section stats" id="stats" aria-labelledby="statsTitle">
+      <div class="head"><h2 id="statsTitle" data-split="words">Pulse of the board</h2>
+        <p data-reveal>Read straight off the rows below. Dashes mean the feed has not answered yet.</p></div>
+      <div class="stat-strip" id="statStrip">
+        <div class="stile gborder" data-spot data-reveal><span class="k">Tokens on the board</span><b data-st="count">—</b><small>rows currently listed</small></div>
+        <div class="stile gborder" data-spot data-reveal><span class="k">Combined 24h volume</span><b data-st="volume">—</b><small>summed across the listed rows</small></div>
+        <div class="stile gborder" data-spot data-reveal><span class="k">Deepest pool</span><b data-st="liqVal">—</b><small data-st="liqSym">leading liquidity</small></div>
+        <div class="stile gborder" data-spot data-reveal><span class="k">Largest 24h move</span><b data-st="moveVal">—</b><small data-st="moveSym">biggest swing</small></div>
+        <div class="stile gborder" data-spot data-reveal><span class="k">Busiest 24h</span><b data-st="busyVal">—</b><small data-st="busySym">heaviest volume</small></div>
+      </div>
+    </section>
+
+    <section class="section" id="market" aria-labelledby="marketTitle">
+      <div class="head">
+        <h2 id="marketTitle" data-split="words">Market board</h2>
+        <p data-reveal>The ten loudest Solana tokens, ranked by boost weight. Row one is held for Ogham.</p>
+      </div>
+      <div class="window" data-reveal>
+        <div class="window-head">
+          <span class="window-title">Loudest on chain</span>
+          <span class="window-note" id="marketNote"></span>
+        </div>
+        <div class="board" id="board" role="table" aria-label="Market board">
+          <div class="row head" role="row">
+            <span role="columnheader">#</span><span role="columnheader"></span><span role="columnheader">Token</span>
+            <span class="num" role="columnheader">Price</span><span class="num" role="columnheader">24h</span>
+            <span class="num hide-s" role="columnheader">Volume</span><span class="num hide-s" role="columnheader">Liquidity</span>
+          </div>
+          <div id="ownSlot"></div>
+          <div id="rows"></div>
+        </div>
+        <p class="window-foot" id="marketFoot"></p>
+      </div>
+    </section>
+
+    <section class="section" id="features" aria-labelledby="featuresTitle">
+      <div class="head">
+        <h2 id="featuresTitle" data-split="words">What lives here</h2>
+        <p data-reveal>Eight small promises about how this page behaves. None of them ask you to connect anything.</p>
+      </div>
+      <div class="grid cards tiltgrid">
+        <article class="card" data-spot data-tilt data-reveal>
+          <svg class="ic" viewBox="0 0 24 24" aria-hidden="true" shape-rendering="crispEdges"><rect class="i-a" x="10" y="1" width="4" height="22"/><rect class="i-b" x="2" y="5" width="7" height="2"/><rect class="i-b" x="15" y="5" width="7" height="2"/><rect class="i-c" x="2" y="9" width="7" height="2"/><rect class="i-c" x="15" y="9" width="7" height="2"/><rect class="i-d" x="2" y="14" width="7" height="2"/><rect class="i-d" x="15" y="14" width="7" height="2"/><rect class="i-d" x="2" y="18" width="7" height="2"/><rect class="i-d" x="15" y="18" width="7" height="2"/></svg>
+          <h3>One mark</h3>
+          <p>A stem, four crossbars and a diamond, drawn on a pixel grid. Every colour on this page was sampled from it.</p>
+        </article>
+        <article class="card" data-spot data-tilt data-reveal>
+          <svg class="ic" viewBox="0 0 24 24" aria-hidden="true" shape-rendering="crispEdges"><rect class="i-a" x="2" y="3" width="20" height="4"/><rect class="i-b" x="2" y="10" width="20" height="4"/><rect class="i-c" x="2" y="17" width="20" height="4"/><rect class="i-d" x="16" y="3" width="4" height="4"/><rect class="i-d" x="12" y="10" width="4" height="4"/><rect class="i-d" x="8" y="17" width="4" height="4"/></svg>
+          <h3>A live board</h3>
+          <p>Ten loud tokens, one row each, with price, daily move, volume and depth. Values count up and flash when they change.</p>
+        </article>
+        <article class="card" data-spot data-tilt data-reveal>
+          <svg class="ic" viewBox="0 0 24 24" aria-hidden="true" shape-rendering="crispEdges"><rect class="i-a" x="2" y="2" width="20" height="7"/><rect class="i-d" x="2" y="2" width="2" height="7"/><rect class="i-line" x="2" y="12" width="20" height="3"/><rect class="i-line" x="2" y="17" width="20" height="3"/></svg>
+          <h3>A reserved first row</h3>
+          <p>Rank one is held for Ogham. It shows a placeholder today and fills itself the moment a mint is on record.</p>
+        </article>
+        <article class="card" data-spot data-tilt data-reveal>
+          <svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path class="i-s" d="M1 12h5l3-8 5 16 3-8h6"/></svg>
+          <h3>Gentle polling</h3>
+          <p>One refresh a minute, paused while you are away, backing off when a source stalls, and never wiping what you already see.</p>
+        </article>
+        <article class="card" data-spot data-tilt data-reveal>
+          <svg class="ic" viewBox="0 0 24 24" aria-hidden="true" shape-rendering="crispEdges"><rect class="i-a" x="3" y="2" width="18" height="4"/><rect class="i-b" x="3" y="8" width="14" height="4"/><rect class="i-c" x="3" y="14" width="18" height="4"/><rect class="i-d" x="3" y="20" width="10" height="3"/></svg>
+          <h3>The echo</h3>
+          <p>Four gold bars, one growing pattern, no wallet and no prize. It pauses when you switch tabs and keeps only your best streak.</p>
+        </article>
+        <article class="card" data-spot data-tilt data-reveal>
+          <svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><circle class="i-s dash" cx="12" cy="12" r="8"/><rect class="i-b" x="10" y="10" width="4" height="4"/></svg>
+          <h3>Inert until stated</h3>
+          <p>Contract, X and GitHub stay dead ends until each is written down. Nothing here points at a place that does not exist.</p>
+        </article>
+        <article class="card" data-spot data-tilt data-reveal>
+          <svg class="ic" viewBox="0 0 24 24" aria-hidden="true" shape-rendering="crispEdges"><rect class="i-o" x="1" y="4" width="14" height="10"/><rect class="i-o" x="6" y="16" width="4" height="3"/><rect class="i-o" x="4" y="19" width="8" height="2"/><rect class="i-a" x="15" y="9" width="8" height="13"/><rect class="i-line" x="17" y="11" width="4" height="8"/></svg>
+          <h3>Built for thumbs</h3>
+          <p>Every control is at least 44 pixels square, the contract bar stays pinned, and nothing scrolls sideways at any width.</p>
+        </article>
+        <article class="card" data-spot data-tilt data-reveal>
+          <svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><circle class="i-s" cx="12" cy="12" r="9"/><circle class="i-s" cx="12" cy="12" r="4"/><circle class="i-f" cx="12" cy="3" r="2"/></svg>
+          <h3>Calm by choice</h3>
+          <p>Ask your system for reduced motion and every animation, canvas and glow switches off, leaving the same content standing still.</p>
+        </article>
+      </div>
+    </section>
+
+    <section class="band reverse" aria-hidden="true">
+      <div class="band-track"><span>STEM</span><i></i><span>CROSSBAR</span><i></i><span>DIAMOND</span><i></i><span>EMBER</span><i></i><span>GOLD</span><i></i><span>STONE</span><i></i>
+        <span>STEM</span><i></i><span>CROSSBAR</span><i></i><span>DIAMOND</span><i></i><span>EMBER</span><i></i><span>GOLD</span><i></i><span>STONE</span><i></i></div>
+    </section>
+
+    <section class="section" id="how" aria-labelledby="howTitle">
+      <div class="head">
+        <h2 id="howTitle" data-split="words">How a visit unfolds</h2>
+        <p data-reveal>Four beats, in the order the page performs them.</p>
+      </div>
+      <div class="steps" id="steps">
+        <svg class="steps-path" viewBox="0 0 24 400" preserveAspectRatio="none" aria-hidden="true">
+          <path class="rail" d="M12 0 C 22 40, 2 70, 12 100 S 22 160, 12 200 S 2 260, 12 300 S 22 360, 12 400" vector-effect="non-scaling-stroke"/>
+          <path class="rail-fill" id="railFill" d="M12 0 C 22 40, 2 70, 12 100 S 22 160, 12 200 S 2 260, 12 300 S 22 360, 12 400" vector-effect="non-scaling-stroke"/>
+        </svg>
+        <article class="step" data-reveal><span class="node">1</span><div><h3>Watch the feed</h3><p>The board wakes on load and asks a public market feed for the ten loudest Solana tokens. Rows fade in one by one.</p></div></article>
+        <article class="step" data-reveal><span class="node">2</span><div><h3>Read row one</h3><p>Ogham sits above them all. A dotted placeholder means no mint yet; live numbers mean one is on record.</p></div></article>
+        <article class="step" data-reveal><span class="node">3</span><div><h3>Catch the mint</h3><p>When the mint is stated it lights up in the pinned bar and in the community block, ready to copy in a single press.</p></div></article>
+        <article class="step" data-reveal><span class="node">4</span><div><h3>Pass the time</h3><p>While you wait, run the echo. Four bars, a longer pattern every round, and a score that begins at zero.</p></div></article>
+      </div>
+    </section>
+
+    <section class="section" id="echo" aria-labelledby="echoTitle">
+      <div class="head">
+        <h2 id="echoTitle" data-split="words">Rune echo</h2>
+        <p data-reveal>Four gold bars light in order. Repeat the order. Each clear adds one more bar to remember.</p>
+      </div>
+      <div class="window game gborder" id="game" data-reveal></div>
+    </section>
+
+    <section class="section" id="gather" aria-labelledby="gatherTitle">
+      <div class="head">
+        <h2 id="gatherTitle" data-split="words">Gather at the mint</h2>
+        <p data-reveal>One address, one place to read it. Anything that differs from the pinned bar is not Ogham.</p>
+      </div>
+      <div class="gather">
+        <div class="mint-card gborder" data-reveal data-copy-root id="mintCard" data-state="absent">
+          <span class="ca-label">Contract</span>
+          <button class="ca-value" type="button" aria-disabled="true" disabled><span class="ca-text">Not announced yet</span></button>
+          <div class="mint-actions">
+            <button class="btn copy-btn" type="button" disabled aria-disabled="true"><svg viewBox="0 0 16 16" aria-hidden="true" class="ico-copy"><path d="M2 2h8v2H4v8H2z"/><path d="M6 6h8v8H6z"/></svg><span class="copy-label">Copy address</span></button>
+            <span class="ca-feedback" role="status" aria-live="polite"></span>
+          </div>
+          <p class="mint-note">Copy only from the bar or this block once an address shows. Look-alike strings are common; compare the first and last characters every time.</p>
+        </div>
+        <div class="social-cards" id="socialCards"></div>
+      </div>
+    </section>
+
+    <section class="section" id="path" aria-labelledby="pathTitle">
+      <div class="head">
+        <h2 id="pathTitle" data-split="words">The path</h2>
+        <p data-reveal>Four stages, taken in order.</p>
+      </div>
+      <div class="window" data-reveal>
+        <div class="tabs" role="tablist" aria-label="Stages" id="pathTabs">
+          <button class="tab" role="tab" id="tab-1" aria-controls="panel-1" aria-selected="true">Kindle</button>
+          <button class="tab" role="tab" id="tab-2" aria-controls="panel-2" aria-selected="false" tabindex="-1">Carve</button>
+          <button class="tab" role="tab" id="tab-3" aria-controls="panel-3" aria-selected="false" tabindex="-1">Gather</button>
+          <button class="tab" role="tab" id="tab-4" aria-controls="panel-4" aria-selected="false" tabindex="-1">Open</button>
+        </div>
+        <div class="tabpanel" role="tabpanel" id="panel-1" aria-labelledby="tab-1">
+          <h3>Kindle</h3>
+          <p>Strike the mark, raise this site, and wire the board to a live public feed.</p>
+        </div>
+        <div class="tabpanel" role="tabpanel" id="panel-2" aria-labelledby="tab-2" hidden>
+          <h3>Carve</h3>
+          <p>Name the mint once, pin it above everything else, and let the board find it without further edits.</p>
+        </div>
+        <div class="tabpanel" role="tabpanel" id="panel-3" aria-labelledby="tab-3" hidden>
+          <h3>Gather</h3>
+          <p>Open the channels. Share the echo. Let holders and wanderers trade notes in public.</p>
+        </div>
+        <div class="tabpanel" role="tabpanel" id="panel-4" aria-labelledby="tab-4" hidden>
+          <h3>Open</h3>
+          <p>Release the source, write down the rules, and keep every claim traceable to a record anyone can read.</p>
+        </div>
+      </div>
+    </section>
+
+    <section class="band" aria-hidden="true">
+      <div class="band-track fwd"><span>READ THE BOARD</span><i></i><span>HOLD THE RUNE</span><i></i><span>PLAY THE ECHO</span><i></i><span>WATCH THE MINT</span><i></i>
+        <span>READ THE BOARD</span><i></i><span>HOLD THE RUNE</span><i></i><span>PLAY THE ECHO</span><i></i><span>WATCH THE MINT</span><i></i></div>
+    </section>
+
+    <section class="section" id="faq" aria-labelledby="faqTitle">
+      <div class="head">
+        <h2 id="faqTitle" data-split="words">Questions, answered plainly</h2>
+      </div>
+      <div class="faq window" id="faqList" data-reveal>
+        <div class="qa"><h3><button class="q" type="button" aria-expanded="false" aria-controls="a1" id="q1">What is Ogham?<svg viewBox="0 0 16 16" aria-hidden="true" class="chev"><path d="M3 5l5 5 5-5" /></svg></button></h3><div class="a" id="a1" role="region" aria-labelledby="q1"><div><p>A pixel-styled bindrune on Solana, plus the site around it: a live board, a small game and a place to read the contract once it exists.</p></div></div></div>
+        <div class="qa"><h3><button class="q" type="button" aria-expanded="false" aria-controls="a2" id="q2">Where is the mint?<svg viewBox="0 0 16 16" aria-hidden="true" class="chev"><path d="M3 5l5 5 5-5" /></svg></button></h3><div class="a" id="a2" role="region" aria-labelledby="q2"><div><p>Not announced yet. The bar pinned above every screen shows it the instant it is written down, and the whole page reads from that single record.</p></div></div></div>
+        <div class="qa"><h3><button class="q" type="button" aria-expanded="false" aria-controls="a3" id="q3">Why are the social cards inactive?<svg viewBox="0 0 16 16" aria-hidden="true" class="chev"><path d="M3 5l5 5 5-5" /></svg></button></h3><div class="a" id="a3" role="region" aria-labelledby="q3"><div><p>No account or repository has been named yet. An inactive card carries no link on purpose, so there is nothing to press that could lead somewhere wrong.</p></div></div></div>
+        <div class="qa"><h3><button class="q" type="button" aria-expanded="false" aria-controls="a4" id="q4">Where do the board numbers come from?<svg viewBox="0 0 16 16" aria-hidden="true" class="chev"><path d="M3 5l5 5 5-5" /></svg></button></h3><div class="a" id="a4" role="region" aria-labelledby="q4"><div><p>From a public market feed, fetched by your browser about once a minute while this tab is open. If the feed stalls, the last good numbers stay on screen.</p></div></div></div>
+        <div class="qa"><h3><button class="q" type="button" aria-expanded="false" aria-controls="a5" id="q5">Does the game need a wallet?<svg viewBox="0 0 16 16" aria-hidden="true" class="chev"><path d="M3 5l5 5 5-5" /></svg></button></h3><div class="a" id="a5" role="region" aria-labelledby="q5"><div><p>No. It runs inside your tab, pays out nothing, and remembers only your own best streak on this device.</p></div></div></div>
+        <div class="qa"><h3><button class="q" type="button" aria-expanded="false" aria-controls="a6" id="q6">Is any of this financial advice?<svg viewBox="0 0 16 16" aria-hidden="true" class="chev"><path d="M3 5l5 5 5-5" /></svg></button></h3><div class="a" id="a6" role="region" aria-labelledby="q6"><div><p>No. Figures appear as they arrive and may be wrong or late. Make your own call, and never lean on a single page.</p></div></div></div>
+      </div>
+    </section>
+
+    <section class="section cta-wrap" id="cta" aria-labelledby="ctaTitle">
+      <div class="cta-band gborder" data-reveal data-copy-root id="ctaBand" data-state="absent">
+        <div class="cta-glow" aria-hidden="true"></div>
+        <h2 id="ctaTitle" data-split="words">Hold the rune. Watch the board.</h2>
+        <p>The mint lands in the bar above the moment it exists. Until then, the board keeps turning.</p>
+        <div class="cta">
+          <button class="btn copy-btn" type="button" disabled aria-disabled="true" data-magnet><svg viewBox="0 0 16 16" aria-hidden="true" class="ico-copy"><path d="M2 2h8v2H4v8H2z"/><path d="M6 6h8v8H6z"/></svg><span class="copy-label">Contract not announced yet</span></button>
+          <a class="btn quiet" href="#echo" data-magnet>Play the echo</a>
+        </div>
+        <span class="ca-feedback" role="status" aria-live="polite"></span>
+      </div>
+    </section>
+  </main>
+
+  <footer class="foot">
+    <img src="./brand/ogham-logo-96.png" width="32" height="32" alt="" />
+    <p class="foot-line">Ogham runs on Solana mainnet. Figures on this page come from public sources and are shown as received. Nothing here is advice.</p>
+  </footer>
+</body>
+</html>

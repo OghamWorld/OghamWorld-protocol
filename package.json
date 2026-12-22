@@ -1,0 +1,1 @@
+{"name":"ogham","version":"1.0.0","private":true,"type":"module","scripts":{"build":"node scripts/build.mjs","test":"node scripts/gates.mjs"},"license":"MIT","devDependencies":{"@fontsource/silkscreen":"^5.3.1","jsdom":"^29.1.1","puppeteer-core":"^26.3.0","sharp":"^0.34.0"}}

@@ -1,0 +1,103 @@
+/*
+  OGHAM design tokens. This is the ONLY file in src/ allowed to hold colour literals (gate: palette).
+  Palette provenance: every hex below was sampled from pixels of the supplied artwork by
+  scripts/sample-palette.mjs (median of a 5x5 window) or scripts/analyze-assets.mjs. Nothing is invented.
+    brand/LOGO OGHAM PNG.png (2000x2000, colortype 2, opaque):
+      --gold-hi   (964,560)  top of the stem
+      --gold      (964,760)
+      --amber     (964,1000) middle of the stem
+      --orange    (964,1250)
+      --ember     (964,1400) base of the stem
+      --ember-deep (900,1300) edge face of the stem
+      --umber     (950,1470) shadow tip
+    brand/LOGO OGHAM PNG...png (RGBA, colortype 6, 3,580,974 pure-black transparent px -> premultiplied resize in build)
+      --amber confirmed at (964,1000) = #FCAC00 (within 3 levels of the opaque master)
+    reference/SAMPUL OGHAM JPG.jpg.jpeg (1500x500):
+      --rose (700,60)  --sunset (640,150)  --violet (60,160)  --night (180,420)  --mist (1230,270)
+    reference/OGHAM 1.jpg.jpeg (1600x900):
+      --abyss (30,700)  --void (300,640)  --indigo (1500,700)  --dusk (420,330)  --moss (1338,727)
+      --paper = brightest pixel of the headline copy region, (78,459)
+  Layout/motion values mirror the structure measured on the studied reference: radius 0, 2-3px bevelled
+  borders, 4/6/8/12/16/22/26px spacing steps, 180ms/200ms/1s transitions, 1.4s-2.3s sine glow loops.
+*/
+:root {
+  /* sampled colours */
+  --gold-hi: #FAF236;
+  --gold: #FADD0C;
+  --amber: #F9AA00;
+  --orange: #FA8D00;
+  --ember: #F17501;
+  --ember-deep: #E66B00;
+  --umber: #440D00;
+  --rose: #FD8066;
+  --sunset: #FE9C44;
+  --violet: #4F5394;
+  --indigo: #2A2668;
+  --dusk: #1F2442;
+  --night: #152437;
+  --abyss: #031123;
+  --void: #071119;
+  --mist: #806F9C;
+  --moss: #6F8D47;
+  --paper: #FCFFFF;
+
+  /* roles */
+  --color-bg: var(--void);
+  --color-bg-deep: var(--abyss);
+  --color-panel: color-mix(in srgb, var(--dusk) 82%, var(--abyss));
+  --color-panel-2: color-mix(in srgb, var(--night) 70%, var(--abyss));
+  --color-line: var(--violet);
+  --color-line-soft: color-mix(in srgb, var(--violet) 45%, transparent);
+  --color-text: var(--paper);
+  --color-muted: color-mix(in srgb, var(--paper) 62%, var(--mist));
+  --color-accent: var(--amber);
+  --color-accent-hi: var(--gold);
+  --color-up: var(--moss);
+  --color-down: var(--rose);
+  --color-shadow: color-mix(in srgb, var(--abyss) 80%, black);
+
+  /* metrics (mirroring the studied structure) */
+  --radius: 0px;
+  --bw: 2px;
+  --bw-panel: 3px;
+  --sp-1: 4px;
+  --sp-2: 6px;
+  --sp-3: 8px;
+  --sp-4: 12px;
+  --sp-5: 16px;
+  --sp-h: 10px;
+  --sp-6: 22px;
+  --sp-7: 26px;
+  --tap: 44px;
+  --top-h: 56px;
+
+  /* motion */
+  --t-fast: 180ms;
+  --t-base: 200ms;
+  --t-slow: 1000ms;
+  --t-fade: 700ms;   /* reference: alpha/scale reveal tween, 700ms */
+  --t-pop: 300ms;    /* reference: fade tween, 300ms */
+  --t-glow: 2200ms;  /* reference: glow yoyo, 2200ms */
+  --t-shake: 350ms;  /* reference: rw-shake 0.35s */
+  --ease-sine: cubic-bezier(0.37, 0, 0.63, 1);  /* Sine.easeInOut, used for the 1.4s-2.2s glow loops */
+  --ease-out: cubic-bezier(0.61, 1, 0.88, 1);   /* Sine.easeOut, the reference's dominant easing (15 uses) */
+
+  /* type */
+  --font-pixel: "Silkscreen", "Courier New", monospace;
+  --font-body: Arial, Helvetica, sans-serif;
+  --font-mono: ui-monospace, "Cascadia Mono", Consolas, "Courier New", monospace;
+}
+
+/* Motion tokens: the single source for every spring, stagger and effect constant. JS reads these at runtime. */
+:root {
+  --spring-k: 170;          /* spring stiffness */
+  --spring-c: 15;           /* spring damping */
+  --stagger-ms: 70;         /* gap between staggered siblings */
+  --tilt-max: 8;            /* degrees, pointer tilt on cards */
+  --tilt-damp: 0.12;        /* per-frame easing toward the pointer */
+  --magnet-pull: 0.28;      /* share of pointer offset a primary button follows */
+  --cursor-lag: 0.18;       /* per-frame easing of the cursor glow */
+  --intro-word-ms: 60;      /* intro word stagger; the full intro stays under 1.6s */
+  --particle-link: 120;     /* px, max distance for a constellation line */
+  --grain-opacity: 0.05;
+}
